@@ -2248,3 +2248,66 @@ h3 {
     transform: none;
   }
 }
+
+/* Cards and Features: grouped feature lists */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-block-start: 42px;
+  border-block-start: 1px solid var(--line);
+  border-inline-start: 1px solid var(--line);
+}
+
+.feature-grid article {
+  padding: 24px 22px 28px;
+  border-inline-end: 1px solid var(--line);
+  border-block-end: 1px solid var(--line);
+}
+
+.feature-grid article > span {
+  color: var(--coral);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+}
+
+.feature-grid h3 {
+  margin-block-start: 28px;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: 0.95;
+}
+
+.feature-grid ul {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feature-grid li {
+  position: relative;
+  padding-inline-start: 16px;
+  margin-block-start: 9px;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.feature-grid li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 0.62em;
+  width: 7px;
+  height: 2px;
+  background: var(--coral);
+}
+
+@media (max-width: 1120px) {
+  .feature-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .feature-grid { grid-template-columns: 1fr; }
+  .feature-grid h3 { font-size: 1.7rem; }
+}

@@ -329,6 +329,39 @@
         </div>
       </section>
 
+      <section id="cards" class="section precision-section cards-section">
+        <div class="wrap">
+          <div class="precision-heading" data-reveal>
+            <div>
+              <p class="eyebrow">{{ t('redesign.cards.eyebrow') }}</p>
+              <h2>{{ t('redesign.cards.title') }}</h2>
+            </div>
+            <p>{{ t('redesign.cards.intro') }}</p>
+          </div>
+
+          <div class="precision-waveform" data-reveal>
+            <button class="screenshot-trigger screenshot-trigger--waveform" type="button" :aria-label="`${t('redesign.workflow.zoomAction')}: ${t('redesign.workflow.cardsCaption')}`" @click="openZoom(cardsCapture)">
+              <img :src="cardsCapture.src" :alt="cardsCapture.alt" width="2800" height="1002" loading="lazy" decoding="async" />
+              <span class="screenshot-trigger__affordance" aria-hidden="true">＋</span>
+            </button>
+            <div class="capture-caption">
+              <span>{{ t('redesign.workflow.cardsCaption') }}</span>
+              <span>{{ t('redesign.workflow.zoomAction') }} ↗</span>
+            </div>
+          </div>
+
+          <div class="feature-grid" data-reveal>
+            <article v-for="(group, index) in cardGroups" :key="group.title">
+              <span>0{{ index + 1 }}</span>
+              <h3>{{ group.title }}</h3>
+              <ul>
+                <li v-for="line in group.items" :key="line">{{ line }}</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <section id="video-output" class="section output-section">
         <div class="wrap">
           <div class="output-heading" data-reveal>
@@ -388,6 +421,28 @@
                 <span>{{ t('redesign.workflow.zoomAction') }} ↗</span>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="section precision-section features-section">
+        <div class="wrap">
+          <div class="precision-heading" data-reveal>
+            <div>
+              <p class="eyebrow">{{ t('redesign.features.eyebrow') }}</p>
+              <h2>{{ t('redesign.features.title') }}</h2>
+            </div>
+            <p>{{ t('redesign.features.intro') }}</p>
+          </div>
+
+          <div class="feature-grid" data-reveal>
+            <article v-for="(group, index) in featureGroups" :key="group.title">
+              <span>{{ String(index + 1).padStart(2, '0') }}</span>
+              <h3>{{ group.title }}</h3>
+              <ul>
+                <li v-for="line in group.items" :key="line">{{ line }}</li>
+              </ul>
+            </article>
           </div>
         </div>
       </section>
@@ -554,7 +609,9 @@ const navigationLinks = computed(() => [
   { href: '#workflow', label: t('nav.workflow') },
   { href: '#show-mode', label: t('nav.showMode') },
   { href: '#one-shots', label: t('nav.oneShots') },
+  { href: '#cards', label: t('nav.cards') },
   { href: '#video-output', label: t('nav.videoOutput') },
+  { href: '#features', label: t('nav.features') },
   { href: '#download', label: t('nav.download') },
   { href: '#docs', label: t('nav.docs') },
 ]);
@@ -694,6 +751,21 @@ const oneShotSettingsCapture = computed<Capture>(() => ({
   alt: t('redesign.oneShots.settingsAlt'),
   caption: t('redesign.oneShots.settingsCaption'),
 }));
+
+const cardsCapture = computed<Capture>(() => ({
+  src: asset(`${detailCaptures}/card-properties.webp`),
+  alt: t('redesign.workflow.cardsAlt'),
+  caption: t('redesign.workflow.cardsCaption'),
+}));
+const listOf = (key: string) => t(key).split('\n').filter(Boolean);
+const cardGroups = computed(() => ['gallery', 'timer', 'look', 'music', 'operate', 'more'].map((key) => ({
+  title: t(`redesign.cards.${key}Title`),
+  items: listOf(`redesign.cards.${key}Items`),
+})));
+const featureGroups = computed(() => ['playlist', 'groups', 'audio', 'control', 'video', 'safety'].map((key) => ({
+  title: t(`redesign.features.${key}Title`),
+  items: listOf(`redesign.features.${key}Items`),
+})));
 
 const activeOutput = ref<OutputKey>('testCard');
 const outputOrder: OutputKey[] = ['testCard', 'routing', 'settings'];
