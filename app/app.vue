@@ -179,7 +179,7 @@
 
           <div class="precision-waveform" data-reveal>
             <button class="screenshot-trigger screenshot-trigger--waveform" type="button" :aria-label="`${t('redesign.workflow.zoomAction')}: ${t('redesign.precision.captureLabel')}`" @click="openZoom(precisionCapture)">
-              <img :src="precisionCapture.src" :alt="precisionCapture.alt" width="2800" height="578" loading="lazy" decoding="async" />
+              <img :src="precisionCapture.src" :alt="precisionCapture.alt" width="2800" height="662" loading="lazy" decoding="async" />
               <span class="screenshot-trigger__affordance" aria-hidden="true">＋</span>
             </button>
             <div class="capture-caption">
@@ -310,7 +310,7 @@
             </aside>
 
             <button class="screenshot-trigger one-shot-playback" type="button" :aria-label="`${t('redesign.workflow.zoomAction')}: ${oneShotPlaybackCapture.caption}`" @click="openZoom(oneShotPlaybackCapture)">
-              <img :src="oneShotPlaybackCapture.src" :alt="oneShotPlaybackCapture.alt" width="318" height="246" loading="lazy" decoding="async" />
+              <img :src="oneShotPlaybackCapture.src" :alt="oneShotPlaybackCapture.alt" width="310" height="232" loading="lazy" decoding="async" />
               <span class="screenshot-trigger__affordance" aria-hidden="true">＋</span>
             </button>
             <div class="capture-caption capture-caption--dark">
@@ -321,7 +321,7 @@
 
           <figure class="one-shots-settings" data-reveal>
             <button class="screenshot-trigger" type="button" :aria-label="`${t('redesign.workflow.zoomAction')}: ${t('redesign.oneShots.settingsCaption')}`" @click="openZoom(oneShotSettingsCapture)">
-              <img :src="oneShotSettingsCapture.src" :alt="oneShotSettingsCapture.alt" width="622" height="1190" loading="lazy" decoding="async" />
+              <img :src="oneShotSettingsCapture.src" :alt="oneShotSettingsCapture.alt" width="1120" height="640" loading="lazy" decoding="async" />
               <span class="screenshot-trigger__affordance" aria-hidden="true">＋</span>
             </button>
             <figcaption>{{ t('redesign.oneShots.settingsCaption') }}</figcaption>
@@ -482,7 +482,7 @@
           <div class="faq" data-reveal>
             <div class="faq__heading">
               <span>{{ t('redesign.docs.faqLabel') }}</span>
-              <span>01—05</span>
+              <span>01—06</span>
             </div>
             <details v-for="(item, index) in faqItems" :key="item.question">
               <summary><span>0{{ index + 1 }}</span>{{ item.question }}<i aria-hidden="true">＋</i></summary>
@@ -535,7 +535,7 @@ interface Capture {
   height?: number;
 }
 
-type WorkflowKey = 'prepare' | 'perform' | 'output';
+type WorkflowKey = 'prepare' | 'perform' | 'cards' | 'output';
 type OneShotKey = 'overlay' | 'duck' | 'replace';
 type OutputKey = 'testCard' | 'routing' | 'settings';
 
@@ -545,8 +545,9 @@ const asset = (path: string) => `${baseURL}${path.replace(/^\/+/, '')}`;
 const siteURL = baseURL === '/' ? 'https://dwcue.com/' : baseURL;
 const releaseVersion = releasePackage.version;
 const version = ref(releaseVersion);
-const workspaceCaptures = 'screenshots/release-2.8.1';
-const detailCaptures = 'screenshots/release-2.6.22';
+const workspaceCaptures = 'screenshots/release-2.8.2';
+const detailCaptures = 'screenshots/release-2.8.2';
+const legacyCaptures = 'screenshots/release-2.6.22';
 const shell = ref<HTMLElement | null>(null);
 
 const navigationLinks = computed(() => [
@@ -592,7 +593,7 @@ const heroCapture = computed<Capture>(() => ({
 }));
 
 const activeWorkflow = ref<WorkflowKey>('prepare');
-const workflowOrder: WorkflowKey[] = ['prepare', 'perform', 'output'];
+const workflowOrder: WorkflowKey[] = ['prepare', 'perform', 'cards', 'output'];
 const workflowItems = computed<Record<WorkflowKey, Capture & { label: string; title: string; text: string; width: number; height: number }>>(() => ({
   prepare: {
     label: t('redesign.workflow.prepareLabel'),
@@ -614,6 +615,16 @@ const workflowItems = computed<Record<WorkflowKey, Capture & { label: string; ti
     width: 2800,
     height: 1736,
   },
+  cards: {
+    label: t('redesign.workflow.cardsLabel'),
+    title: t('redesign.workflow.cardsTitle'),
+    text: t('redesign.workflow.cardsText'),
+    caption: t('redesign.workflow.cardsCaption'),
+    alt: t('redesign.workflow.cardsAlt'),
+    src: asset(`${detailCaptures}/card-properties.webp`),
+    width: 2800,
+    height: 1002,
+  },
   output: {
     label: t('redesign.workflow.outputLabel'),
     title: t('redesign.workflow.outputTitle'),
@@ -622,7 +633,7 @@ const workflowItems = computed<Record<WorkflowKey, Capture & { label: string; ti
     alt: t('redesign.workflow.outputAlt'),
     src: asset(`${detailCaptures}/cue-output.webp`),
     width: 2800,
-    height: 578,
+    height: 662,
   },
 }));
 
@@ -674,7 +685,7 @@ const oneShotModes = computed<Record<OneShotKey, { label: string; title: string;
   replace: { label: t('redesign.oneShots.replaceLabel'), title: t('redesign.oneShots.replaceTitle'), text: t('redesign.oneShots.replaceText') },
 }));
 const oneShotPlaybackCapture = computed<Capture>(() => ({
-  src: asset(`screenshots/release-2.7.1/quickplay-tile.webp`),
+  src: asset(`${detailCaptures}/quickplay-tile.webp`),
   alt: t('redesign.oneShots.playbackAlt'),
   caption: t('redesign.oneShots.playbackCaption'),
 }));
@@ -693,7 +704,7 @@ const outputItems = computed<Record<OutputKey, Capture & { label: string; title:
     text: t('redesign.output.testCardText'),
     caption: t('redesign.output.testCardCaption'),
     alt: t('redesign.output.testCardAlt'),
-    src: asset(`${detailCaptures}/video-test-card.webp`),
+    src: asset(`${legacyCaptures}/video-test-card.webp`),
     width: 1920,
     height: 1080,
   },
@@ -704,8 +715,8 @@ const outputItems = computed<Record<OutputKey, Capture & { label: string; title:
     caption: t('redesign.output.routingCaption'),
     alt: t('redesign.output.routingAlt'),
     src: asset(`${detailCaptures}/audio-routing.webp`),
-    width: 2400,
-    height: 1488,
+    width: 2800,
+    height: 880,
   },
   settings: {
     label: t('redesign.output.settingsLabel'),
@@ -715,17 +726,17 @@ const outputItems = computed<Record<OutputKey, Capture & { label: string; title:
     alt: t('redesign.output.settingsAlt'),
     src: asset(`${workspaceCaptures}/video-settings.webp`),
     width: 2800,
-    height: 1736,
+    height: 880,
   },
 }));
 
 const connectionCapture = computed<Capture>(() => ({
-  src: asset(`${detailCaptures}/server-connection.webp`),
+  src: asset(`${legacyCaptures}/server-connection.webp`),
   alt: t('redesign.projects.connectionAlt'),
   caption: t('redesign.projects.connectionCaption'),
 }));
 const importCapture = computed<Capture>(() => ({
-  src: asset(`${detailCaptures}/import-media.webp`),
+  src: asset(`${legacyCaptures}/import-media.webp`),
   alt: t('redesign.projects.importAlt'),
   caption: t('redesign.projects.importCaption'),
 }));
@@ -736,6 +747,7 @@ const faqItems = computed(() => [
   { question: t('redesign.docs.faqThreeQuestion'), answer: t('redesign.docs.faqThreeAnswer') },
   { question: t('redesign.docs.faqFourQuestion'), answer: t('redesign.docs.faqFourAnswer') },
   { question: t('redesign.docs.faqFiveQuestion'), answer: t('redesign.docs.faqFiveAnswer') },
+  { question: t('redesign.docs.faqSixQuestion'), answer: t('redesign.docs.faqSixAnswer') },
 ]);
 
 const zoomOpen = ref(false);
@@ -747,7 +759,7 @@ const openZoom = (capture: Capture) => {
 
 const seoTitle = computed(() => `DonWells Cue — ${t('header.tagline')}`);
 const seoDescription = computed(() => t('seo.description'));
-const ogImage = `${siteURL}${workspaceCaptures}/show-mode.webp`;
+const ogImage = `${siteURL}${workspaceCaptures}/main-workspace.webp`;
 
 useHead(() => ({
   title: seoTitle.value,
@@ -761,8 +773,8 @@ useSeoMeta(() => ({
   ogType: 'website',
   ogUrl: siteURL,
   ogImage,
-  ogImageWidth: '2400',
-  ogImageHeight: '1488',
+  ogImageWidth: '2800',
+  ogImageHeight: '1736',
   ogImageType: 'image/webp',
   twitterCard: 'summary_large_image',
   twitterTitle: seoTitle.value,
