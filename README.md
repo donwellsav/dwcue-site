@@ -20,7 +20,7 @@ Standalone Nuxt 4 / Vue 3 static website for [dwcue.com](https://dwcue.com/). Th
 | `public/screenshots/release-2.7.0/` | The same five captures from 2.7.0, no longer shown |
 | `public/screenshots/release-2.6.23/` | Earlier workspace captures, no longer shown |
 | `public/screenshots/release-2.6.22/` | Earlier captures retained for the detail views |
-| `public/manual/operators-manual-2.8.1.pdf` | Operator manual for this release |
+| `public/manual/operators-manual-2.8.2.pdf` | Operator manual for this release |
 | `worker/index.js` | Production R2-serving Worker |
 
 Existing non-English catalogs remain dormant. Do not reactivate the old locale behavior without a deliberate translated-content release.
@@ -33,9 +33,9 @@ Preserve `#top`, `#main`, `#workflow`, `#show-mode`, `#one-shots`, `#video-outpu
 
 ## Source provenance
 
-Product facts come from the desktop repository’s `docs/operators-manual.md`. The workspace, transport, and Video Output screenshots use a locally packaged Apple Silicon build of Cue 2.8.1 at app revision `b2ff02f`. The isolated Conference rehearsal show uses generated silent media. Window content was captured at 1400 × 868 CSS pixels and two device pixels per CSS pixel. Video Output was closed. The QuickPlay tile detail is from 2.7.1 at app revision `5f90fd0`. The remaining detail images retain their 2.6.22 captions and come from review build `6333f515c7b4cb3f07bf46dbb461fe2ce4ccd102`. The server screenshot uses a reserved example hostname and a blank access token.
+Product facts come from the desktop repository’s `docs/operators-manual.md`. The workspace, transport, and Video Output screenshots are kept from 2.8.1; they use a locally packaged Apple Silicon build of Cue 2.8.1 at app revision `b2ff02f`. The isolated Conference rehearsal show uses generated silent media. Window content was captured at 1400 × 868 CSS pixels and two device pixels per CSS pixel. Video Output was closed. The QuickPlay tile detail is from 2.7.1 at app revision `5f90fd0`. The remaining detail images retain their 2.6.22 captions and come from review build `6333f515c7b4cb3f07bf46dbb461fe2ce4ccd102`. The server screenshot uses a reserved example hostname and a blank access token.
 
-The 2.8.1 PDF is copied byte for byte from the desktop repository. It is 3,252,779 bytes with SHA-256 `41f050e852aedb14c41a51f8f8b0f3f35476cfe4d3c0640b6bacd365233ac2ae`. Earlier manuals remain available at their versioned URLs.
+The 2.8.2 PDF is copied byte for byte from the desktop repository (release/2.8.2). It is 3,261,048 bytes with SHA-256 `cd939cc2bc805dc5734d888035cbbfe8dcb73bd2818d07b182822cd406844bba`. Earlier manuals remain available at their versioned URLs.
 
 When updating copy, preserve distinctions from the manual:
 

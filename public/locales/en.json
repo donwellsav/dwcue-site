@@ -54,7 +54,7 @@
     "platformsText": "Windows, macOS, and Linux builds with dedicated video output.",
     "license": "21 languages",
     "licenseText": "Includes right-to-left support for Arabic, Persian, and Urdu.",
-    "versionText": "Version 2.8.0 keeps sound and picture steady during a show: Program plays through one path you can meter and fade, a lost output comes back by itself, the clicks and gaps are gone, and video holds its frames in step with the sound. A new Picture sync setting makes up for a video chain that delays the picture.",
+    "versionText": "Version 2.8.2 makes video cards behave like any other cue: Play Next puts a card and its countdown on screen and moves on when you are ready. Each card has its own music player that plays through the normal faders, and a properties panel for the clock, timer, font, colours, message line, background slideshow and fades.",
     "label": "DonWells Cue product facts"
   },
   "workflow": {
@@ -104,7 +104,7 @@
     "item2Title": "Loudness and true-peak targets",
     "item2Text": "Match broadcast, streaming, radio, OTT, or live-console targets before the cue reaches air.",
     "item3Title": "Session-safe Video Output",
-    "item3Text": "Send H.264/HEVC video to a selected display, with Identify Displays, a test card, standby image, and recovery controls.",
+    "item3Text": "Send H.264/HEVC video and countdown cards to a selected display, with Identify Displays, a test card, standby image, and recovery controls.",
     "item4Title": "Header warnings",
     "item4Text": "Read red and yellow warnings beside the steady silence countdown. Adjust the warning durations and thresholds in Settings.",
     "videoProofLabel": "VIDEO OUTPUT",
