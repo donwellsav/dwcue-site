@@ -2,7 +2,7 @@ import process from 'node:process'
 import releasePackage from './public/package.json'
 const baseURL = process.env.NUXT_APP_BASE_URL || '/'
 const siteURL = baseURL === '/' ? 'https://dwcue.com/' : baseURL
-const productImage = `${siteURL}screenshots/release-${releasePackage.version}/show-mode.webp`
+const productImage = `${siteURL}screenshots/release-2.8.2/show-mode.webp`
 const description = 'Audio and video cue playback for live events. Prepare precise cues, perform in Show Mode, trigger QuickPlays, and control dedicated audio and video outputs.'
 
 export default defineNuxtConfig({
@@ -24,8 +24,8 @@ export default defineNuxtConfig({
         { property: 'og:type', content: 'website' },
         { property: 'og:url', content: siteURL },
         { property: 'og:image', content: productImage },
-        { property: 'og:image:width', content: '2400' },
-        { property: 'og:image:height', content: '1488' },
+        { property: 'og:image:width', content: '2800' },
+        { property: 'og:image:height', content: '1736' },
         { property: 'og:image:type', content: 'image/webp' },
         { name: 'twitter:card', content: 'summary_large_image' },
         { name: 'twitter:title', content: 'DonWells Cue — Audio + Video Cue Playback for Live Events' },
@@ -41,6 +41,7 @@ export default defineNuxtConfig({
           description,
           applicationCategory: 'MultimediaApplication',
           operatingSystem: 'Windows, macOS, Linux',
+          softwareVersion: releasePackage.version,
           license: 'https://www.gnu.org/licenses/agpl-3.0.html',
           url: siteURL,
           downloadUrl: `${siteURL}#download`,
