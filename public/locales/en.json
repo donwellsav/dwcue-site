@@ -56,7 +56,7 @@
     "platformsText": "Windows, macOS, and Linux builds with dedicated video output.",
     "license": "21 languages",
     "licenseText": "Includes right-to-left support for Arabic, Persian, and Urdu.",
-    "versionText": "Version 2.8.2 makes video cards behave like any other cue: Play Next puts a card and its countdown on screen and moves on when you are ready. Each card has its own music player that plays through the normal faders, and a properties panel for the clock, timer, font, colours, message line, background slideshow and fades.",
+    "versionText": "Version 2.8.4 builds on playlist cards and card music with fullscreen/display-reconnect recovery, Windows audio/media-file handling repairs and bundled local-media tools, plus retryable online-import setup. Version 2.8.3 is skipped. Rehearse the updated app on your actual display and audio setup before a show.",
     "label": "DonWells Cue product facts"
   },
   "workflow": {
@@ -290,7 +290,7 @@
     "output": {
       "eyebrow": "05 / AUDIO + VIDEO",
       "title": "Sound here. Picture there.",
-      "intro": "Video Output holds the outgoing picture during an automatic video handoff until the incoming clip has a frame ready. Press V to open or close Video Output. Press F to open it fullscreen or toggle fullscreen.",
+      "intro": "Video Output holds the outgoing picture during an automatic video handoff until the incoming clip has a frame ready. Press V to open or close Video Output. Press F to open fullscreen or toggle where available. Assigned Windows and Mac audience outputs remain display-filling.",
       "tabLabel": "Choose output detail",
       "testCardLabel": "Video test card",
       "testCardTitle": "Identify the audience display before playback.",
@@ -338,8 +338,8 @@
       "title": "A little help. Right on cue.",
       "intro": "Open the complete operator edition for first-run setup, cue preparation, output checks, remote operation, recovery procedures, and printable show-day checklists.",
       "manualAction": "Open Operator’s Manual {version}",
-      "manualMeta": "PDF · English · 21 November 2026",
-      "editionNote": "The {version} manual covers playlist cards and their countdowns, card music, the card properties panel, HDMI signal timing, Video Output framing and fullscreen, pre-show checks, show backups, the cue sheet, video conversion, and QuickPlays. Open the bundled manual from Help inside the app.",
+      "manualMeta": "PDF · English · 3 December 2026",
+      "editionNote": "The {version} manual covers playlist cards and card music, fullscreen versus picture framing, display loss and reconnect, audio recovery, local and online imports, portable archives, pre-show checks, and QuickPlays. Older screenshots keep their original version labels. Open the same manual offline from Help inside the app.",
       "faqLabel": "Operator FAQ",
       "faqOneQuestion": "How do I listen before the audience does?",
       "faqOneAnswer": "Use Preview with a separate headphone or monitor output. Set and test that route first: if Preview shares the Main speakers, it will be audible to the audience.",
@@ -374,7 +374,7 @@
       "musicTitle": "Card music",
       "musicItems": "Every card has its own music player: tick songs or whole groups from the show.\nSongs keep their own in and out points, level and fades.\nAuto-play when the card goes on, plus Shuffle, Loop, a seek bar and a card music volume.\nPlays through the normal outputs, faders, meters and limiter.\nNever a cue: it never changes Play Next or the playlist order, and it stops when the card leaves the screen.",
       "operateTitle": "Run it like a cue",
-      "operateItems": "Play Next, Enter, Space, F1 and MIDI put the card on screen and start its timers.\nA video ending into a card hands over cleanly; the next item takes the screen back.\nOptional: play the next playlist item when the countdown runs out.\nStop All and Return to cue picture take the card off.\nA live preview in the properties panel shows exactly what Video Output shows.",
+      "operateItems": "Play Next, Enter, Space, F1 and MIDI put the card on screen and start its timers.\nWith Auto-start enabled, a video ending into the card can hand over automatically; rehearse the preceding cue’s end behavior.\nOptional: play the next playlist item when the countdown runs out.\nStop All and Return to cue picture take the card off.\nA live preview in Properties shows the card’s look and its running clock while on air.",
       "moreTitle": "More ways to use cards",
       "moreItems": "Drag a card into QuickPlay to show it from a tile or hotkey.\nAssign a card to an audio cue, a group or every audio cue as its picture.\nPlaylist standby: show a card while nothing is playing.\nDuplicate a card with its own identity, or Save look to your library.\nHold Shift while adding to insert straight after Up Next."
     },
@@ -387,7 +387,7 @@
       "groupsTitle": "Groups and continuity",
       "groupsItems": "Play First or Play All groups, nested as deep as you need.\nGroup Level fader from −60 to 0 dB, shown on the row.\nShuffle a playlist or a group while it plays — the active cue stays put.\nBackup music group keeps walk-in music going if the next cue can’t start.\nCue to Continue finishes a loop pass and moves on; Jump Cue moves on now.\nDucking per cue: Stop All Other Cues, No Ducking or Duck Others.",
       "audioTitle": "Audio",
-      "audioItems": "Main output, a separate Preview device for headphones and per-cue output overrides.\nTrue-peak limiter at −0.1 dBTP by default, with gain reduction on screen.\n+dBFS mark when a cue clips before the limiter.\nLTC timecode at 24, 25, 29.97 DF/NDF and 30 fps on its own device.\nLost interfaces reconnect by themselves; one button reconnects by hand.\nPre-show check reports engine, outputs, media, save state and video; Level Check plays for real.",
+      "audioItems": "Main output, a separate Preview device for headphones and per-cue output overrides.\nTrue-peak limiter at −0.1 dBTP by default, with gain reduction on screen.\n+dBFS mark when a cue clips before the limiter.\nLTC timecode at 24, 25, 29.97 DF/NDF and 30 fps on its own device.\nThe engine retries lost audio outputs; manual reconnect remains available. Verify sound after recovery.\nPre-show check reports engine, outputs, media, save state and video; Level Check plays for real.",
       "controlTitle": "Keyboard, MIDI and remote",
       "controlItems": "Every action has a shortcut you can reassign; Escape always means Stop All.\nQuickPlays 1–20 on number keys and Shift+number by default.\nShortcuts bar at the bottom of the window.\nMIDI Learn for notes, CC and pitchbend from any controller.\nAuthenticated HTTP/WebSocket API with a copyable trigger URL per cue.\nRun the audio engine on another computer and control it over the LAN.",
       "videoTitle": "Video",

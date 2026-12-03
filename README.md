@@ -21,7 +21,7 @@ Standalone Nuxt 4 / Vue 3 static website for [dwcue.com](https://dwcue.com/). Th
 | `public/screenshots/release-2.7.0/` | The same five captures from 2.7.0, no longer shown |
 | `public/screenshots/release-2.6.23/` | Earlier workspace captures, no longer shown |
 | `public/screenshots/release-2.6.22/` | Video test card, server connection and import captures still shown |
-| `public/manual/operators-manual-2.8.2.pdf` | Operator manual for this release |
+| `public/manual/operators-manual-2.8.4.pdf` | Operator manual for this release; earlier versioned manuals are retained |
 | `worker/index.js` | Production R2-serving Worker |
 
 Existing non-English catalogs remain dormant. Do not reactivate the old locale behavior without a deliberate translated-content release.
@@ -36,7 +36,7 @@ Preserve `#top`, `#main`, `#workflow`, `#show-mode`, `#one-shots`, `#video-outpu
 
 Product facts come from the desktop repository’s `docs/operators-manual.md`. The 2.8.2 screenshots use a locally packaged Apple Silicon build of Cue 2.8.2 (Dev92, app revision `6622995`) on an isolated Conference rehearsal show with generated media and a virtual audio device. Window content was captured at 1400 × 868 CSS pixels and two device pixels per CSS pixel. Video Output was closed. The video test card, server connection and import images still come from 2.6.22 review build `6333f515c7b4cb3f07bf46dbb461fe2ce4ccd102`. The server screenshot uses a reserved example hostname and a blank access token.
 
-The 2.8.2 PDF is copied byte for byte from the desktop repository (release/2.8.2). It is 3,261,048 bytes with SHA-256 `cd939cc2bc805dc5734d888035cbbfe8dcb73bd2818d07b182822cd406844bba`. Earlier manuals remain available at their versioned URLs.
+The 2.8.4 PDF is copied byte for byte from the desktop repository's regenerated `docs/operators-manual.pdf` (code/version baseline `7dad493`, recovery behavior `0680500`). It is 3,264,435 bytes with SHA-256 `8c42d49682a4729bdc162ec28731076604aa1d1ea891a3057db5f2fc9e62228c`. Existing screenshots remain labelled 2.8.2 or their older actual capture version; no 2.8.4 captures are claimed. Earlier manuals remain available at their versioned URLs. `public/README.md` now links to canonical versioned application documentation rather than duplicating a stale application guide.
 
 When updating copy, preserve distinctions from the manual:
 
@@ -64,7 +64,7 @@ Use the generated preview for final verification, not a dev server while generat
 
 ## Release-version and download contracts
 
-The page uses the checked-in `public/package.json` version for the manual and initial download links. It fetches the runtime version from `/package.json` for the installer links. Screenshot paths and captions identify the version each capture shows. The app release workflow checks all installer URLs before deploying the website.
+Release metadata is 2.8.4 in `package.json`, its lockfile root records and `public/package.json`; 2.8.3 is intentionally skipped. The page uses the checked-in `public/package.json` version for the manual and initial download links. It fetches the runtime version from `/package.json` for the installer links. Screenshot paths, captions and social-preview metadata identify the actual capture set independently of the installer version; bumping the release must not invent a screenshot directory. The app release workflow checks all installer URLs before deploying the website.
 
 | Platform | Asset names |
 | --- | --- |
@@ -78,7 +78,7 @@ macOS files use the site's `/downloads/` mirror. Windows and Linux use the match
 
 The checked-in GitHub Actions workflow builds a validation artifact only. **A successful build or push does not deploy the website.**
 
-Production uses the `dwcue-web` Cloudflare Worker and the `dwcue-site` R2 bucket. The app release workflow can publish a specific site commit using its `website_commit` input after the release artifacts are uploaded. For a manual publish, upload `.output/public` with `npx --yes wrangler@4 r2 object put --remote`:
+Production uses the `dwcue-web` Cloudflare Worker and the `dwcue-site` R2 bucket. The app release workflow can publish a specific site commit using its `website_commit` input after the release artifacts are uploaded. For a website-only update, the application repository's manual `publish-website.yml` workflow accepts the exact website commit and an already published release tag, builds and checks the installer URLs, then uploads dependencies before `package.json` and `index.html`. A validation-only app build or this site's main-branch build does not deploy. If publishing generated files manually instead, use `.output/public` with `npx --yes wrangler@4 r2 object put --remote`:
 
 1. Exclude `downloads/`; never overwrite release binaries during a site publish.
 2. Upload assets and other dependencies before HTML; publish `index.html` last.
