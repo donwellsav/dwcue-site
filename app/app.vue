@@ -511,6 +511,15 @@
         </div>
       </section>
 
+      <section class="section docs-section" aria-label="Release highlights">
+        <div class="wrap">
+          <aside class="edition-note" aria-label="What's new in this version">
+            <span>What's new / {{ releaseVersion }}</span>
+            <p>{{ t('signal.versionText') }}</p>
+          </aside>
+        </div>
+      </section>
+
       <DownloadSection :version="version" />
 
       <section id="docs" class="section docs-section">
