@@ -21,7 +21,7 @@ Standalone Nuxt 4 / Vue 3 static website for [dwcue.com](https://dwcue.com/). Th
 | `public/screenshots/release-2.7.0/` | The same five captures from 2.7.0, no longer shown |
 | `public/screenshots/release-2.6.23/` | Earlier workspace captures, no longer shown |
 | `public/screenshots/release-2.6.22/` | Video test card, server connection and import captures still shown |
-| `public/manual/operators-manual-2.8.10.pdf` | Operator manual for this release; earlier versioned manuals are retained |
+| `public/manual/operators-manual-2.8.20.pdf` | Operator manual for this release; earlier versioned manuals are retained |
 | `worker/index.js` | Production R2-serving Worker |
 
 Existing non-English catalogs remain dormant. Do not reactivate the old locale behavior without a deliberate translated-content release.
@@ -36,7 +36,7 @@ Preserve `#top`, `#main`, `#workflow`, `#show-mode`, `#one-shots`, `#video-outpu
 
 Product facts come from the desktop repository’s `docs/operators-manual.md`. The 2.8.2 screenshots use a locally packaged Apple Silicon build of Cue 2.8.2 (Dev92, app revision `6622995`) on an isolated Conference rehearsal show with generated media and a virtual audio device. Window content was captured at 1400 × 868 CSS pixels and two device pixels per CSS pixel. Video Output was closed. The video test card, server connection and import images still come from 2.6.22 review build `6333f515c7b4cb3f07bf46dbb461fe2ce4ccd102`. The server screenshot uses a reserved example hostname and a blank access token.
 
-The 2.8.10 PDF is copied byte for byte from the desktop repository's regenerated `docs/operators-manual.pdf` (commit `9b84fb5`). It is 3,267,091 bytes with SHA-256 `10b450e41084af56017d313c23fee331bc9d90a6134a574701b67b3761247d47`. Existing screenshots remain labelled 2.8.2 or their older actual capture version; no 2.8.4 captures are claimed. Earlier manuals remain available at their versioned URLs. `public/README.md` now links to canonical versioned application documentation rather than duplicating a stale application guide.
+The 2.8.20 PDF is copied byte for byte from the desktop repository's regenerated `docs/operators-manual.pdf` (commit `2d06784`). It is 3,268,711 bytes with SHA-256 `41f3b540bf9a4817216df6f51b16afa8fd16fba8f579c9c0a812fda93866ef7a`. Existing screenshots remain labelled 2.8.2 or their older actual capture version; no 2.8.4 captures are claimed. Earlier manuals remain available at their versioned URLs. `public/README.md` now links to canonical versioned application documentation rather than duplicating a stale application guide.
 
 When updating copy, preserve distinctions from the manual:
 
@@ -64,7 +64,7 @@ Use the generated preview for final verification, not a dev server while generat
 
 ## Release-version and download contracts
 
-Release metadata is 2.8.10 in `package.json`, its lockfile root records and `public/package.json`; 2.8.3 is intentionally skipped and 2.8.6–2.8.9 were internal test builds. The page uses the checked-in `public/package.json` version for the manual and initial download links. It fetches the runtime version from `/package.json` for the installer links. Screenshot paths, captions and social-preview metadata identify the actual capture set independently of the installer version; bumping the release must not invent a screenshot directory. The app release workflow checks all installer URLs before deploying the website.
+Release metadata is 2.8.20 in `package.json`, its lockfile root records and `public/package.json`; 2.8.3 is intentionally skipped and 2.8.6–2.8.9 and 2.8.11–2.8.19 were internal test builds. The page uses the checked-in `public/package.json` version for the manual and initial download links. It fetches the runtime version from `/package.json` for the installer links. Screenshot paths, captions and social-preview metadata identify the actual capture set independently of the installer version; bumping the release must not invent a screenshot directory. The app release workflow checks all installer URLs before deploying the website.
 
 | Platform | Asset names |
 | --- | --- |
