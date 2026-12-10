@@ -56,7 +56,7 @@
     "platformsText": "Windows, macOS, and Linux builds with dedicated video output.",
     "license": "21 languages",
     "licenseText": "Includes right-to-left support for Arabic, Persian, and Urdu.",
-    "versionText": "Version 2.8.21 makes the preview button stop the preview when pressed again, gives every card one background colour, and reworks the Cards page: a parts palette with new parts such as lower thirds, titles, badges and outline shapes, and a Built-in cards view with a large preview. 2.8.10 added the card Apply button, Shift+Escape and mixing-desk levels. Rehearse the updated app on your actual display and audio setup before a show.",
+    "versionText": "Version 2.8.22 publishes the recovered preview Stop and Cards improvements. 2.8.10 added the card Apply button, Shift+Escape and mixing-desk levels. Rehearse the updated app on your actual display and audio setup before a show.",
     "label": "DonWells Cue product facts"
   },
   "workflow": {
